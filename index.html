@@ -133,6 +133,11 @@ footer{text-align:center;color:var(--muted);margin-top:60px;font-size:.9rem}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+
+.kurzy{margin-top:16px;scroll-margin-top:24px}
+.kurzy .proj+.proj{margin-top:16px}
+.kurzy.hl .proj{animation:hl 1.6s ease 2}
+@keyframes hl{50%{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink),0 0 50px rgba(255,43,214,.6)}}
 </style>
 </head>
 <body>
@@ -214,21 +219,23 @@ footer{text-align:center;color:var(--muted);margin-top:60px;font-size:.9rem}
       </div>
       <a class="btn" href="https://misak750.github.io/Synny-docs/" target="_blank" rel="noopener">Otevřít dokumentaci</a>
     </div>
-	<div class="glass proj">
-	  <div>
-		<span class="badge">Web</span>
-		<h3>Nihongo Dojo (CZ → JP)</h3>
-		<p>Procvičování japonštiny pro české mluvčí.</p>
-	  </div>
-	  <a class="btn" href="https://misak750.github.io/Nihongo-Dojo-CZ-JP-/" target="_blank" rel="noopener">Otevřít</a>
-	</div>
-	<div class="glass proj">
-	  <div>
-	    <span class="badge">Web</span>
-	    <h3>English practise (CZ → EN [US])</h3>
-	    <p>Procvič si hovorovou mluvu.</p>
-	  </div>
-	  <a class="btn" href="https://misak750.github.io/english-practise/" target="_blank" rel="noopener">Otevřít</a>
+	<div id="kurzy-jazyku" class="kurzy">
+		<div class="glass proj">
+		  <div>
+			<span class="badge">Web</span>
+			<h3>Nihongo Dojo (CZ → JP)</h3>
+			<p>Procvičování japonštiny pro české mluvčí.</p>
+		  </div>
+		  <a class="btn" href="https://misak750.github.io/Nihongo-Dojo-CZ-JP-/" target="_blank" rel="noopener">Otevřít</a>
+		</div>
+		<div class="glass proj">
+		  <div>
+			<span class="badge">Web</span>
+			<h3>English practise (CZ → EN [US])</h3>
+			<p>Procvič si hovorovou mluvu.</p>
+		  </div>
+		  <a class="btn" href="https://misak750.github.io/english-practise/" target="_blank" rel="noopener">Otevřít</a>
+		</div>
 	</div>
   </section>
 
@@ -237,6 +244,16 @@ footer{text-align:center;color:var(--muted);margin-top:60px;font-size:.9rem}
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+try{
+  const h=decodeURIComponent(location.hash).slice(1);
+  const k=document.getElementById('kurzy-jazyku');
+  if(k&&h.endsWith('kurzy-jazyku')){
+    addEventListener('load',()=>{
+      k.scrollIntoView({behavior:'smooth',block:'center'});
+      k.classList.add('hl');
+    });
+  }
+}catch(e){}
 </script>
 </body>
 </html>
