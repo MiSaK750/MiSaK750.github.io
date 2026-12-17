@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MiSaK750</title>
+<meta name="description" content="Slimák, co streamuje, edituje a programuje. Svým tempem.">
+<meta property="og:title" content="MiSaK750 🐌">
+<meta property="og:description" content="Slimák, co streamuje, edituje a programuje. Svým tempem.">
+<meta property="og:type" content="website">
+<!-- <meta property="og:image" content="https://misak750.github.io/og.png"> -->
+<meta name="theme-color" content="#00d4ff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐌</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -138,6 +145,12 @@ footer{text-align:center;color:var(--muted);margin-top:60px;font-size:.9rem}
 .kurzy .proj+.proj{margin-top:16px}
 .kurzy.hl .proj{animation:hl 1.6s ease 2}
 @keyframes hl{50%{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink),0 0 50px rgba(255,43,214,.6)}}
+
+.twitch{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:22px}
+.card{padding:22px}
+.card svg{width:44px;height:44px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--blue));margin-bottom:8px}
+.card strong{display:block;font-family:'Chakra Petch',sans-serif}
+.card span:not(.badge){color:var(--muted);font-size:.92rem}
 </style>
 </head>
 <body>
@@ -196,13 +209,33 @@ footer{text-align:center;color:var(--muted);margin-top:60px;font-size:.9rem}
       <q>Proč dokončit jeden projekt, když můžu začít tři další?</q>
     </div>
   </section>
-
+  
+  <section class="rv">
+	<h2>Stream</h2>
+	<iframe class="twitch" title="Twitch stream MiSaK750" allowfullscreen src="https://player.twitch.tv/?channel=misak7500&parent=misak750.github.io&autoplay=false"></iframe>
+  </section>
+<!--
+  <section class="rv">
+	<h2>Co teď</h2>
+	<div class="links">
+	  <div class="glass card"><span class="badge">Hraju</span><strong>Název hry</strong><span>Krátká poznámka</span></div>
+	  <div class="glass card"><span class="badge">Dělám</span><strong>Název projektu</strong><span>Rozdělané (jak jinak)</span></div>
+	</div>
+  </section>
+-->
   <section class="rv">
     <h2>Najdeš mě tady</h2>
     <div class="links">
       <a class="glass link yt" href="https://www.youtube.com/@MiSaK750" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="0" y="3.5" width="24" height="17" rx="5"/><path fill="#050a14" d="M9.6 8.3V15.7L16.2 12z"/></svg><strong>YouTube</strong><span>Videa a občasné experimenty</span></a>
-      <a class="glass link tw" href="https://www.twitch.tv/misak7500" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.43l-3 3v-3H6.857V1.714h13.714Z"/></svg><strong>Twitch</strong><span>Streamy a pokec</span></a>
+      <a class="glass link yt" href="https://www.youtube.com/@MiSaK750-zaznamy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect y="3.5" width="24" height="17" rx="5"/><path fill="#050a14" d="M9.6 8.3V15.7L16.2 12z"/></svg><strong>MiSaK750 - záznamy</strong><span>Záznamy ze streamů</span></a>
+	  <a class="glass link tw" href="https://www.twitch.tv/misak7500" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.43l-3 3v-3H6.857V1.714h13.714Z"/></svg><strong>Twitch</strong><span>Streamy a pokec</span></a>
       <a class="glass link dc" href="https://www.discord.gg/nhCAxr5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><strong>Discord server</strong><span>Komunita a novinky</span></a>
+	</div>
+  </section>
+
+  <section class="rv">
+    <h2>Herní profily</h2>
+    <div class="links">
 	  <a class="glass link st" href="https://steamcommunity.com/profiles/76561199159755995/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg><strong>Steam</strong><span>Můj herní profil</span></a>
 	  <a class="glass link rb" href="https://www.roblox.com/users/856089921/profile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" transform="rotate(15 12 12)"/><rect x="9.5" y="9.5" width="5" height="5" fill="#050a14" transform="rotate(15 12 12)"/></svg><strong>Roblox</strong><span>Můj profil</span></a>
 	  <a class="glass link rg" href="https://www.roblox.com/communities/16241399/Slim-kovo-studio#!/about" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" transform="rotate(15 12 12)"/><rect x="9.5" y="9.5" width="5" height="5" fill="#050a14" transform="rotate(15 12 12)"/></svg><strong>Roblox skupina</strong><span>Slimákovo studio</span></a>
@@ -238,6 +271,21 @@ footer{text-align:center;color:var(--muted);margin-top:60px;font-size:.9rem}
 		</div>
 	</div>
   </section>
+  
+  <section class="rv">
+    <h2>Slimáčí výbava</h2>
+    <div class="links">
+      <div class="glass card"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10"/><path d="M18 12V5M24 12V5M30 12V5M18 43v-7M24 43v-7M30 43v-7M12 18H5M12 24H5M12 30H5M43 18h-7M43 24h-7M43 30h-7"/></svg><strong>Procesor</strong><span>AMD Ryzen 5 5600</span></div>
+      <div class="glass card"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h40v20H27v-3h-6v3H4zM10 20h6v7h-6zM21 20h6v7h-6zM32 20h6v7h-6z"/></svg><strong>RAM</strong><span>32 GB DDR4 3200 MT/s</span></div>
+      <div class="glass card"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8v34M4 12h40v22H4M12 34v5h16v-5"/><circle cx="17" cy="23" r="7"/><circle cx="34" cy="23" r="7"/></svg><strong>Grafika</strong><span>NVIDIA GeForce RTX 3060 Ti</span></div>
+      <div class="glass card"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="3"/><path d="M10 19h1M17 19h1M24 19h1M31 19h1M38 19h1M10 24h1M17 24h1M24 24h1M31 24h1M38 24h1M14 30h20"/></svg><strong>Klávesnice</strong><span>Logitech G213</span></div>
+      <div class="glass card"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="5" width="22" height="38" rx="11"/><path d="M24 5v15M13 20h22"/></svg><strong>Myš</strong><span>Logitech G502 LIGHTSPEED</span></div>
+      <div class="glass card"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30v-6a16 16 0 0132 0v6"/><rect x="6" y="27" width="8" height="13" rx="3"/><rect x="34" y="27" width="8" height="13" rx="3"/><path d="M10 40q1 5 11 4"/></svg><strong>Sluchátka + mic</strong><span>HyperX Cloud III</span></div>
+      <div class="glass card"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="34" height="28" rx="3"/><path d="M11 16h20v16H11zM44 8L30 30l-2 5 4-3L46 10z"/></svg><strong>Grafický tablet</strong><span>XP-PEN Star 03 V2</span></div>
+      <div class="glass card"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 13h20c7 0 12 22 7 24-4 2-7-7-10-7H17c-3 0-6 9-10 7-5-2 0-24 7-24zM15 19v6M12 22h6"/><circle cx="33" cy="20" r="1"/><circle cx="36" cy="24" r="1"/></svg><strong>Gamepad</strong><span>PS5 DualSense, Rhytm Blue</span></div>
+      <div class="glass card"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="15"/><circle cx="24" cy="20" r="6"/><path d="M18 34l-5 9h22l-5-9"/></svg><strong>Kamera</strong><span>Šunka za 200,- 🥓</span></div>
+    </div>
+  </section>
 
   <footer>© 2026 MiSaK750 – pomalu, ale jistě 🐌</footer>
 </main>
@@ -255,5 +303,6 @@ try{
   }
 }catch(e){}
 </script>
+<script src="fun.js"></script>
 </body>
 </html>
