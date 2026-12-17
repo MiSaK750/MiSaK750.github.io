@@ -234,4 +234,182 @@ for (const k of document.querySelectorAll('.card')) {
   k.onclick = () => zkus(akce, k);
   k.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zkus(akce, k); } };
 }
+
+// ===== režimy, had, zázrak, barel =====
+const bezDiakritiky = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+document.head.append(
+  Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap' }),
+  el('style', '', `
+.zpet{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60}
+html.discord{--bg:#313338;--text:#dbdee1;--muted:#949ba4;--blue:#8b95f7;--pink:#5865f2;--glass:#2b2d31;--glass-b:#1e1f22}
+html.discord body,html.discord body *{font-family:Consolas,monospace!important;text-shadow:none!important}
+html.discord .glass{border-radius:8px;border-left:4px solid #5865f2}
+html.discord .circuit,html.discord body::after,html.athena .circuit,html.athena body::after{display:none}
+html.athena{--bg:#e9e0cc;--text:#3b2f14;--muted:#6d5c34;--blue:#8a6500;--blue2:#b8901f;--pink:#a8781a;--glass:rgba(255,252,242,.88);--glass-b:#c9a85a}
+html.athena body{background:linear-gradient(#a9cdea,#f4ecd8 45%,#e3d6b8) fixed}
+html.athena body,html.athena body *{font-family:Cinzel,serif!important;text-shadow:none!important}
+html.athena .glitch{color:#8a6500}
+html.athena .glitch::before,html.athena .glitch::after{display:none}
+html.athena .glass{border-radius:2px;border-top:9px double #c9a85a;box-shadow:0 8px 24px rgba(90,70,20,.25)}
+.sloup{position:fixed;top:0;bottom:0;width:clamp(16px,7vw,90px);z-index:-1;border-top:34px solid #cbbd97;border-bottom:34px solid #cbbd97;
+  background:repeating-linear-gradient(90deg,#fffaf0 0 8px,#cfc2a0 8px 13px)}
+.zare{position:fixed;inset:-50vmax;z-index:70;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 8%,transparent 40%),repeating-conic-gradient(rgba(255,215,90,.7) 0 6deg,transparent 6deg 15deg)}
+.barel{position:fixed;z-index:55;background:none;border:0;font-size:3.5rem;cursor:pointer}
+`));
+
+// --- přepínání režimů ---
+const zpet = el('button', 'fbtn zpet', 'Vrátit zpět');
+zpet.hidden = true;
+document.body.append(zpet);
+let obnovy = [];
+function reset() {
+  obnovy.forEach(f => f());
+  obnovy = [];
+  document.documentElement.classList.remove('discord', 'athena');
+  document.querySelectorAll('.sloup').forEach(x => x.remove());
+  zpet.hidden = true;
+}
+zpet.onclick = reset;
+
+const SLOVNIK = { // česky: [anglicky, japonsky]
+  'SLIMÁK ONLINE': ['SNAIL ONLINE', 'カタツムリ、オンライン'],
+  'O mně': ['About me', '自己紹介'], 'Záliby': ['Hobbies', '趣味'],
+  'Streamování na Twitchi': ['Streaming on Twitch', 'Twitchで配信'],
+  'Příležitostně YouTube': ['Occasional YouTube', 'たまにYouTube'],
+  'Editování videí': ['Video editing', '動画編集'], 'Indie programování': ['Indie programming', '個人開発'], 'Hudba': ['Music', '音楽'],
+  'Současné životní moto': ['Current life motto', '今の座右の銘'],
+  'Proč dokončit jeden projekt, když můžu začít tři další?': ['Why finish one project when I can start three more?', '一つ終わらせるより、三つ始めよう！'],
+  'Stream': ['Stream', '配信'], 'Najdeš mě tady': ['Find me here', 'リンク'], 'Herní profily': ['Game profiles', 'ゲームアカウント'],
+  'Videa a občasné experimenty': ['Videos and random experiments', '動画と実験'], 'Záznamy ze streamů': ['Stream recordings', '配信アーカイブ'],
+  'Streamy a pokec': ['Streams and chat', '配信と雑談'], 'Komunita a novinky': ['Community and news', 'コミュニティとお知らせ'],
+  'Můj herní profil': ['My gaming profile', 'ゲームプロフィール'], 'Můj profil': ['My profile', 'プロフィール'],
+  'Projekty': ['Projects', 'プロジェクト'], 'Soukromý': ['Private', '非公開'],
+  'Můj vlastní bot, který běží jen u mě. Všechno k němu najdeš v dokumentaci.': ['My own bot, running only on my machine. See the docs.', '自分用のボットです。詳しくはドキュメントへ。'],
+  'Otevřít dokumentaci': ['Open docs', 'ドキュメントを開く'], 'Procvičování japonštiny pro české mluvčí.': ['Japanese practice for Czech speakers.', 'チェコ語話者向けの日本語練習。'],
+  'Procvič si hovorovou mluvu.': ['Practise casual speech.', '口語を練習しよう。'], 'Otevřít': ['Open', '開く'],
+  'Slimáčí výbava': ['Snail gear', '使用機材'], 'Procesor': ['Processor', 'CPU'], 'Grafika': ['Graphics card', 'グラフィックボード'], 'RAM': ['RAM', 'メモリ'],
+  'Klávesnice': ['Keyboard', 'キーボード'], 'Myš': ['Mouse', 'マウス'], 'Sluchátka + mic': ['Headset + mic', 'ヘッドセット'],
+  'Grafický tablet': ['Drawing tablet', 'ペンタブ'], 'Gamepad': ['Gamepad', 'コントローラー'], 'Kamera': ['Camera', 'カメラ'],
+  'Náhodná hláška': ['Random quote', 'ランダムな一言'], 'Šnečí závod': ['Snail race', 'カタツムリレース'], 'Popožeň!': ['Push it!', '急げ！']
+};
+function texty(preved) {
+  const w = document.createTreeWalker($('main'), NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) {
+    const puv = n.nodeValue, t = puv.trim(), uzel = n;
+    if (!t || n.parentElement.closest('.about,.glitch')) continue;
+    const novy = preved(t);
+    if (!novy) continue;
+    uzel.nodeValue = novy;
+    obnovy.push(() => uzel.nodeValue = puv);
+  }
+}
+function oMne(text) {
+  const p = $('.about p'); if (!p) return;
+  const html = p.innerHTML;
+  p.textContent = text;
+  obnovy.push(() => p.innerHTML = html);
+}
+function jazyk(i) {
+  reset();
+  oMne(["I'm a snail who keeps starting new projects and works on them at my own snail pace. If I ever finish one, it's a miracle.",
+        '新しいプロジェクトを次々に始めて、カタツムリのペースで作っています。完成したら奇跡です。'][i]);
+  texty(t => SLOVNIK[t]?.[i]);
+  zpet.hidden = false;
+}
+const prikaz = t => '/' + bezDiakritiky(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function discord() {
+  reset();
+  document.documentElement.classList.add('discord');
+  oMne('/o-mne uzivatel:slimak projekty:hodne tempo:slimaci dokonceno:zazrak');
+  texty(t => { const c = prikaz(t); return c.length > 1 ? c : null; });
+  zpet.hidden = false;
+}
+const PROJEKTY = { 'Nihongo Dojo': () => jazyk(1), 'English practise': () => jazyk(0), 'Discord/Twitch bot': discord };
+for (const k of document.querySelectorAll('.proj')) {
+  const nazev = $('h3', k)?.textContent ?? '';
+  const klic = Object.keys(PROJEKTY).find(x => nazev.startsWith(x));
+  if (klic) k.addEventListener('click', e => { if (!e.target.closest('a')) PROJEKTY[klic](); });
+}
+
+// --- zázrak ---
+function zazrak() {
+  reset();
+  const z = el('div', 'zare');
+  document.body.append(z);
+  z.animate({ opacity: [0, 1, 0], rotate: ['0deg', '60deg'] }, 3000).onfinish = () => z.remove();
+  setTimeout(() => {
+    document.documentElement.classList.add('athena');
+    for (const strana of ['left', 'right']) {
+      const s = el('div', 'sloup'); s.style[strana] = '0'; document.body.append(s);
+    }
+    zpet.hidden = false;
+  }, 1400);
+}
+let slovo = '';
+addEventListener('keydown', e => {
+  if (e.key.length !== 1 || e.ctrlKey || e.metaKey) return;
+  slovo = bezDiakritiky(slovo + e.key.toLowerCase()).slice(-6);
+  if (slovo === 'zazrak') { slovo = ''; zazrak(); }
+});
+
+// --- hladový had ---
+let sezrano = false, hadBezi = false;
+function zasah(x, y) {
+  return [...document.querySelectorAll('.pulse')].find(p => {
+    const m = p.getScreenCTM();
+    if (!m) return false;
+    const delka = p.getTotalLength(), zacatek = 100 - parseFloat(getComputedStyle(p).strokeDashoffset || 0);
+    for (let i = 0; i <= 6; i += .5) {
+      const b = p.getPointAtLength((zacatek + i) % 100 / 100 * delka).matrixTransform(m);
+      if (Math.hypot(b.x - x, b.y - y) < 28) return true;
+    }
+    return false;
+  });
+}
+document.addEventListener('click', e => {
+  if (hadBezi || document.documentElement.matches('.discord,.athena') || e.target.closest('a,button,dialog,.glass,iframe,.tma')) return;
+  const had = zasah(e.clientX, e.clientY);
+  if (!had) return;
+  hadBezi = true;
+  const main = $('main'), r = main.getBoundingClientRect();
+  main.style.transformOrigin = `${e.clientX - r.left}px ${e.clientY - r.top}px`;
+  had.animate([{ strokeWidth: '2.2px' }, { strokeWidth: '70px', offset: .4 }, { strokeWidth: '70px', offset: .7 }, { strokeWidth: '2.2px' }], 2600);
+  if (sezrano) main.style.visibility = '';
+  const kroky = [{ scale: 1, rotate: '0deg', opacity: 1 }, { scale: 0, rotate: '40deg', opacity: 0 }];
+  const a = main.animate(sezrano ? kroky.reverse() : kroky, { duration: 1500, delay: 600, fill: 'both', easing: 'ease-in-out' });
+  a.onfinish = () => {
+    sezrano = !sezrano;
+    main.style.visibility = sezrano ? 'hidden' : '';
+    a.cancel();
+    setTimeout(() => hadBezi = false, 600);
+  };
+});
+
+// --- barel ---
+function barel() {
+  const b = el('button', 'barel', '🛢️');
+  b.setAttribute('aria-label', 'Barel');
+  b.style.left = `${10 + Math.random() * 60}vw`;
+  b.style.top = `${15 + Math.random() * 65}vh`;
+  document.body.append(b);
+  let pryc = setTimeout(konec, 10000);
+  function konec() { b.remove(); $('.roll')?.remove(); setTimeout(barel, 30000 + Math.random() * 60000); }
+  b.onclick = () => {
+    clearTimeout(pryc);
+    pryc = setTimeout(konec, 8000);
+    b.animate({ rotate: ['0deg', '360deg'] }, 800);
+    if ($('.roll')) return;
+    const t = el('button', 'fbtn roll', 'do a barrel roll?');
+    t.style.cssText = `position:fixed;z-index:56;left:${b.style.left};top:calc(${b.style.top} + 70px)`;
+    document.body.append(t);
+    t.onclick = () => {
+      clearTimeout(pryc);
+      document.body.style.transformOrigin = `50% ${scrollY + innerHeight / 2}px`;
+      konec();
+      document.body.animate({ rotate: ['0deg', '360deg'] }, { duration: 1800, easing: 'ease-in-out' });
+    };
+  };
+}
+setTimeout(barel, 20000 + Math.random() * 30000);
 })();
