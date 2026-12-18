@@ -78,7 +78,7 @@ $('#krok').onclick = () => {
 let psano = '';
 addEventListener('keydown', e => {
   if (e.key.length !== 1 || e.ctrlKey || e.metaKey) return;
-  psano = (psano + e.key.toLowerCase()).slice(-10);
+  psano = bezDiakritiky(psano + e.key.toLowerCase()).slice(-10);
   if (psano.endsWith('glitch')) { document.documentElement.classList.toggle('rozbito'); psano = ''; }
   if (psano.endsWith('slimak')) {
     const s = el('div', 'prelez', '<div style="transform:scaleX(-1)">🐌</div>');
@@ -373,16 +373,23 @@ document.addEventListener('click', e => {
   if (!had) return;
   hadBezi = true;
   const main = $('main'), r = main.getBoundingClientRect();
-  main.style.transformOrigin = `${e.clientX - r.left}px ${e.clientY - r.top}px`;
-  had.animate([{ strokeWidth: '2.2px' }, { strokeWidth: '70px', offset: .4 }, { strokeWidth: '70px', offset: .7 }, { strokeWidth: '2.2px' }], 2600);
-  if (sezrano) main.style.visibility = '';
-  const kroky = [{ scale: 1, rotate: '0deg', opacity: 1 }, { scale: 0, rotate: '40deg', opacity: 0 }];
-  const a = main.animate(sezrano ? kroky.reverse() : kroky, { duration: 1500, delay: 600, fill: 'both', easing: 'ease-in-out' });
+  had.animate([{ strokeWidth: '2.2px' }, { strokeWidth: '50px' }, { strokeWidth: '2.2px' }], 900);
+  const vraci = sezrano, H = innerHeight, D = Math.min(innerWidth, H) * .7;
+  const cerv = el('div', 'cerv', '<i></i>'.repeat(6) + '<b>👀<br>👄</b>');
+  cerv.style.cssText = `--d:${D}px`;
+  if (vraci) cerv.classList.add('dolu');
+  document.body.append(cerv);
+  const cas = { duration: 3500, delay: 700, fill: 'both', easing: 'linear' };
+  // hrana ořezu jede se středem hlavy
+  const od = vraci ? -D : H + D, kam = vraci ? H + D : -D;
+  cerv.animate({ translate: [`0 ${od - D / 2}px`, `0 ${kam - D / 2}px`] }, cas);
+  const orez = y => ({ clipPath: `inset(0 0 ${r.bottom - y}px 0)` });
+  main.style.visibility = '';
+  const a = main.animate([orez(od), orez(kam)], cas);
   a.onfinish = () => {
     sezrano = !sezrano;
     main.style.visibility = sezrano ? 'hidden' : '';
-    a.cancel();
-    setTimeout(() => hadBezi = false, 600);
+    a.cancel(); cerv.remove(); hadBezi = false;
   };
 });
 
@@ -412,4 +419,146 @@ function barel() {
   };
 }
 setTimeout(barel, 20000 + Math.random() * 30000);
+
+// ===== výpadek internetu =====
+document.head.append(el('style', '', `
+.cerv{position:fixed;top:0;left:calc(50% - var(--d)/2);width:var(--d);height:var(--d);z-index:45;pointer-events:none}
+.cerv b,.cerv i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9ff,#1a6bff 55%,#ff2bd6);box-shadow:0 0 40px var(--blue)}
+.cerv b{display:grid;place-content:center;text-align:center;font-size:calc(var(--d)/5);line-height:1.2}
+.cerv i{top:calc((6 - var(--n))*45%);scale:calc(1 - var(--n)*.08)}
+.cerv i:nth-child(1){--n:6}.cerv i:nth-child(2){--n:5}.cerv i:nth-child(3){--n:4}.cerv i:nth-child(4){--n:3}.cerv i:nth-child(5){--n:2}.cerv i:nth-child(6){--n:1}
+.cerv i{translate:0 0;top:calc(var(--n)*28%)}.cerv.dolu i{top:calc(var(--n)*-28%)}
+.net{position:fixed;inset:0;z-index:900;overflow:auto;display:grid;place-content:center;gap:12px;padding:24px;text-align:center;color:#fff;
+  background:repeating-conic-gradient(from 0deg,#12002b 0 10deg,#32005c 10deg 20deg)}
+.net h2{justify-content:center;font-size:2rem;animation:trip 3s linear infinite}
+.net .tajne{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:default}
+.toc{width:60px;height:60px;border:8px dotted var(--pink);border-radius:50%;margin:auto;animation:otoc 1s linear infinite}
+@keyframes otoc{to{rotate:360deg}}
+@keyframes trip{to{filter:hue-rotate(360deg)}}
+dialog.cap{z-index:999}
+`));
+let offline;
+function obrazovka(nadpis, html, akce = {}) {
+  offline.innerHTML = `<h2>${nadpis}</h2>${html}<small>(Esc = vzdát se)</small>`;
+  for (const [id, f] of Object.entries(akce)) $('#' + id, offline).onclick = f;
+}
+const tl = (id, text) => `<button class="fbtn" id="${id}">${text}</button>`;
+function internetZpet() {
+  offline?.remove(); offline = null;
+  document.body.style.pointerEvents = '';
+  $('main').inert = false;
+}
+addEventListener('keydown', e => { if (e.key === 'Escape' && offline) internetZpet(); });
+function chyba() {
+  document.body.style.pointerEvents = '';
+  offline = el('div', 'net');
+  document.body.append(offline);
+  obrazovka('🐌 This site can’t be reached', `<p>misak750 se odplazil.</p><p>ERR_SLIMAK_DISCONNECTE<button class="tajne" id="d">D</button></p>${tl('r', 'Refresh')}`, { r: nacitani, d: router });
+}
+function nacitani() {
+  obrazovka('Načítám…', '<div class="toc"></div>');
+  const tahle = offline;
+  setTimeout(() => offline === tahle && offline && obrazovka('💥 Spadlo to', `<p>Zkus něco chytřejšího.</p>${tl('a', 'Restartovat router')}${tl('b', 'Profouknout kabel')}${tl('c', 'Zavolat podporu')}`, {
+    a: router,
+    b: () => $('p', offline).textContent = 'Fůůů. Vylétl slimák, ale internet nic.',
+    c: () => $('p', offline).textContent = 'Podpora radí: kabel nefoukat, restartovat router.'
+  }), 2000);
+}
+function router() {
+  let krok = 0;
+  obrazovka('Router', `<p>Zapni diody v pořadí: slizká tráva, obloha, západ slunce.</p><div>${tl('m', '🔵')}${tl('z', '🟢')}${tl('o', '🟠')}</div><p id="st">0/3</p>`,
+    Object.fromEntries(['z', 'm', 'o'].map((id, i) => [id, () => {
+      krok = i === krok ? krok + 1 : 0;
+      if (krok === 3) return heslo();
+      $('#st', offline).textContent = `${krok}/3`;
+    }])));
+}
+function heslo() {
+  obrazovka('Heslo k Wi-Fi', `<p>Nápověda: jak se jmenuje majitel webu? (malými, bez čísel)</p><input id="h" class="fbtn" autocomplete="off">${tl('ok', 'Připojit')}<p id="st"></p>`, {
+    ok: () => $('#h', offline).value.trim().toLowerCase() === 'misak' ? chytani() : $('#st', offline).textContent = 'Špatně.'
+  });
+}
+function chytani() {
+  let n = 0;
+  obrazovka('Chyť signál', `<p>Klikni 5× na utíkající anténu.</p>${tl('s', '📶')}`, {
+    s: () => {
+      if (++n === 5) return obrazovka('✅ Internet je zpět', tl('k', 'Pokračovat'), { k: internetZpet });
+      $('#s', offline).style.translate = `${Math.random() * 200 - 100}px ${Math.random() * 120 - 60}px`;
+    }
+  });
+}
+$('#dalsi').onclick = () => {
+  if (Math.random() >= 1 / 100) return $('#hlaska').textContent = nahodne(HLASKY);
+  $('#hlaska').textContent = 'Těžký pracovat, když ti nefachá internet.';
+  document.body.style.pointerEvents = 'none';
+  $('main').inert = true;
+  setTimeout(chyba, 3000);
+};
+
+// ===== capcha =====
+const cap = el('dialog', 'okno cap'), vypnout = el('button', 'fbtn zpet', 'Vypnout capcha easter egg');
+vypnout.style.right = 'auto'; vypnout.style.left = '14px'; vypnout.hidden = true;
+document.body.append(cap, vypnout);
+let capcha = false, pustit = false, buf = '';
+const vypni = () => { capcha = false; vypnout.hidden = true; cap.close(); };
+vypnout.onclick = vypni;
+addEventListener('keydown', e => {
+  if (e.key.length !== 1 || e.ctrlKey || e.metaKey) return;
+  buf = (buf + e.key.toLowerCase()).slice(-7);
+  if (buf.endsWith('capcha') || buf === 'captcha') { buf = ''; capcha = true; vypnout.hidden = false; }
+});
+function over(ok) {
+  const typ = Math.random() * 3 | 0, a = 2 + Math.random() * 8 | 0, b = 2 + Math.random() * 8 | 0;
+  const moznosti = ['🐌', '🐢', '🐛'].sort(() => Math.random() - .5);
+  cap.innerHTML = [
+    `<p>Kolik je ${a} + ${b}?</p>${[a + b - 1, a + b, a + b + 2].map(v => `<button class="fbtn" data-ok="${v === a + b}">${v}</button>`).join('')}`,
+    `<p>Vyber slimáka</p>${moznosti.map(v => `<button class="fbtn" data-ok="${v === '🐌'}">${v}</button>`).join('')}`,
+    `<p>Dotáhni slimáka do cíle 🏁</p><input type="range" value="0" aria-label="Posuvník">`
+  ][typ] + '<p><button class="fbtn" data-konec>Vypnout capcha easter egg</button></p>';
+  const hotovo = () => { cap.close(); ok(); };
+  cap.onclick = e => {
+    if (e.target.dataset.ok === 'true') hotovo();
+    else if (e.target.dataset.ok) over(ok);
+    else if ('konec' in e.target.dataset) vypni();
+  };
+  const r = $('input', cap);
+  if (r) r.onchange = () => r.value === '100' && hotovo();
+  if (!cap.open) cap.showModal();
+}
+addEventListener('click', e => {
+  if (!capcha || pustit || e.target.closest('.cap,.net') || e.target === vypnout) return;
+  const t = e.target.closest('a,button,.card,.proj,.chip');
+  if (!t) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  over(() => { pustit = true; t.click(); pustit = false; });
+}, true);
+
+// ===== záliby =====
+function prsi(znaky) {
+  for (let i = 0; i < 30; i++) {
+    const x = el('span', '', nahodne(znaky));
+    x.style.cssText = `position:fixed;top:-40px;left:${Math.random() * 95}vw;font-size:1.8rem;pointer-events:none;z-index:40;color:#3f6`;
+    document.body.append(x);
+    x.animate({ translate: ['0 0', `0 ${innerHeight + 60}px`] }, { duration: 1500 + Math.random() * 2000, fill: 'forwards' }).onfinish = () => x.remove();
+  }
+}
+const ZALIBY = {
+  'Twitch': () => prsi(['KEKW', 'GG', 'Pog', '🐌', 'první!']),
+  'YouTube': () => prsi(['👍', '🔔', '▶️']),
+  'Editování': () => $('main').animate([{ filter: 'grayscale(1)' }, { filter: 'sepia(1)' }, { filter: 'invert(1)' }, { filter: 'hue-rotate(360deg)' }], { duration: 3000, easing: 'steps(8)' }),
+  'programování': () => prsi(['0', '1', '{', '}', ';', '🐛']),
+  'Hudba': () => {
+    prsi(['🎵', '🎶']);
+    ctx ||= new AudioContext(); ctx.resume();
+    [262, 330, 392, 523, 392, 523].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * .2;
+      o.frequency.value = f; g.gain.setValueAtTime(.1, t); g.gain.exponentialRampToValueAtTime(.001, t + .19);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .2);
+    });
+  }
+};
+for (const c of document.querySelectorAll('.chip')) {
+  const k = Object.keys(ZALIBY).find(x => c.textContent.includes(x));
+  if (k) { c.style.cursor = 'pointer'; c.addEventListener('click', ZALIBY[k]); }
+}
 })();
